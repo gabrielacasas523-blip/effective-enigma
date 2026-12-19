@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🐺 Werewolf — Full Online Multiplayer</title>
-<script src="https://unpkg.com"></script>
+  <script src="https://unpkg.com"></script>
   <style>
     :root {
       --bg: #0f1020;
@@ -317,16 +317,14 @@
     document.getElementById("home-error").innerText = msg;
   }
 
+  function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+  }
+
   function hostGame() {
     myName = document.getElementById("username-input").value.trim();
     if (!myName) return showError("Please enter your nickname first.");
-
     if (typeof Peer === "undefined") {
       return showError("Multiplayer library is still loading. Wait 2 seconds and click again.");
-    }
-
-    isHost = true;
-    roomCode = generateCode();
-    showError("Creating room...");
-
 
